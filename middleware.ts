@@ -8,6 +8,8 @@ const publicPaths = ["/sign-in", "/sign-up", "/api/", "/_next", "/favicon.ico"];
 // Content freeze while relation names are bulk-renamed and re-checked: reading works, every content write is
 // refused for everyone. To reopen editing, set this to false and deploy.
 const EDIT_LOCK = true;
+// Takes the whole site (pages and APIs) down to the maintenance page. To bring it back, set this to false and deploy.
+const MAINTENANCE = true;
 const LOCKED_APIS = /^\/api\/(analysis|ahShloka|shlokas|books|uploadJson|deleteShlokaAnalysis|admin)(\/|$)/;
 
 export default clerkMiddleware((auth, request) => {
@@ -17,10 +19,12 @@ export default clerkMiddleware((auth, request) => {
 	}
 
 	// Check maintenance mode
-	if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true") {
+	if (MAINTENANCE || process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true") {
 		if (request.nextUrl.pathname !== "/maintenance") {
 			return NextResponse.redirect(new URL("/maintenance", request.url));
 		}
+		// Serve it without the sign-in check below, which would bounce signed-out visitors in a redirect loop.
+		return NextResponse.next();
 	} else if (request.nextUrl.pathname === "/maintenance") {
 		return NextResponse.redirect(new URL("/", request.url));
 	}
