@@ -3,305 +3,11 @@
  * Validates kaaraka_sambandha, morph_in_context, bgcolor, and related fields.
  */
 
-// Valid strings for kaaraka_sambandha and possible_relations (from valid_strings.txt)
-export const VALID_STRINGS = new Set(
-    [
-        "नित्य_सम्बन्धः",
-        "नित्य_सम्बन्धः1",
-        "प्रतियोगी",
-        "भावलक्षणसप्तमी_समानकालः",
-        "भावलक्षणसप्तमी_पूर्वकालः",
-        "भावलक्षणसप्तमी_अनन्तरकालः",
-        "कर्ता_बे_वेर्ब्स्",
-        "कर्ता",
-        "कर्तृरहितकर्तृसमानाधिकरणम्",
-        "विधेय_विशेषणम्",
-        "मुख्यकर्म",
-        "गौणकर्म",
-        "वाक्यकर्म",
-        "कर्मसमानाधिकरणम्",
-        "कर्म",
-        "प्रयोजककर्ता",
-        "प्रयोज्यकर्ता",
-        "मध्यस्थकर्ता",
-        "करणम्",
-        "सम्प्रदानम्",
-        "अपादानम्",
-        "विषयाधिकरणम्",
-        "देशाधिकरणम्",
-        "कालाधिकरणम्",
-        "अधिकरणम्",
-        "पूर्वकालः",
-        "क्रियाविशेषणम्",
-        "निर्धारणम्",
-        "निमित्त_सप्तमी",
-        "सम्बन्धः",
-        "अनन्तरकालः",
-        "सम्बोधन_द्योतकः",
-        "समुच्चितः",
-        "सुप्_समुच्चितः",
-        "अन्यतरः",
-        "सुप्_अन्यतरः",
-        "विशेषणम्",
-        "अभेदः",
-        "षष्ठीसम्बन्धः",
-        "हेतुः",
-        "हेतुः5",
-        "प्रयोजनम्1",
-        "प्रयोजनम्",
-        "वर्तमानसमानकालः",
-        "सन्दर्भ_बिन्दुः",
-        "तुलना_बिन्दुः",
-        "समुच्चय_द्योतकः",
-        "सुप्_समुच्चय_द्योतकः",
-        "अन्यतर_द्योतकः",
-        "सुप्_अन्यतर_द्योतकः",
-        "सम्बोध्यः",
-        "प्रतिषेधः",
-        "तीव्रतादर्शी",
-        "सञ्ज्ञा_द्योतकः",
-        "सञ्ज्ञा",
-        "घटक",
-        "घटक_द्योतकः",
-        "कारण_द्योतकः",
-        "कार्य_द्योतकः",
-        "व्यभिचारः",
-        "व्यभिचार_द्योतकः",
-        "कार्य_कारण_भावः",
-        "प्रयोजककर्तृरहितप्रयोज्यकर्ता",
-        "विरोधकः",
-        "विरोध_द्योतकः",
-        "समासः",
-        "समानकालः",
-        "प्रयोजनम्_द्योतकः",
-        "प्रयोजन_द्योतकः",
-        "सहार्थ_द्योतकः",
-        "विनार्थ_द्योतकः",
-        "ल्यप्कर्माधिकरणम्",
-        "उपमानम्",
-        "उपमान_द्योतकः",
-        "तुमुन्कर्म",
-        "वीप्सा",
-        "अपादानम्_वीप्सा",
-        "करणम्_वीप्सा",
-        "उद्गारवाचकः",
-        "स्वामी",
-        "अध्याहृतक्रियाकर्म",
-        "अङ्गविकारः",
-        "उत्प्रेक्षा_द्योतकः",
-        "ऽअवधिः",
-        "सहार्थः",
-        "विनार्थः",
-        "आरम्भ_बिन्दुः",
-        "आभिमुख्यम्",
-        "अपवर्ग_सम्बन्धः",
-        "वाक्यकर्म_द्योतकः",
-        "ऽइत्थम्भूतः",
-        "अत्यन्तसंयोगः",
-        "उप_अपेक्षा",
-        "उप_कर्म",
-        "उप_कर्मप्रवचनीयः",
-        "उप_आभिमुख्यम्",
-        "उप_निर्धारणम्",
-        "उप_प्रतिसिद्धः",
-        "उप_आरम्भ_बिन्दुः",
-        "उप_स्वामी",
-        "उप_विना",
-        "उप_विषयाधिकरणम्",
-        "अपादानम्_उप",
-        "देशाधिकरणम्_उप",
-        "कर्तृसमानाधिकरणम्_उप",
-        "सम्बन्ध_उप",
-        "कर्ता_उप",
-        "अधिकरणम्_उप",
-        "गतिकर्ता",
-        "गतिकर्म",
-        "भ्कर्ता",
-        "भ्कर्म",
-        "इष्कर्म",
-        "आवश्यकता_द्योतकः",
-        "परिणाम_द्योतकः",
-        "आवश्यकता_परिणाम_सम्बन्धः",
-        "समानाधिकरणम्",
-        "उपमानम्_रहित_उपमान_द्योतकः",
-        "वाक्यार्थः",
-        "वाक्यार्थ_द्योतकः",
-        "आभिमुख्य_द्योतकः",
-        "भावलक्षणसप्तमी",
-        "परामर्शः",
-        "अव्ययीभावः",
-        "तत्पुरुषः",
-        "प्रथमा-तत्पुरुषः",
-        "द्वितीया-तत्पुरुषः",
-        "तृतीया-तत्पुरुषः",
-        "चतुर्थी-तत्पुरुषः",
-        "पञ्चमी-तत्पुरुषः",
-        "षष्ठी-तत्पुरुषः",
-        "सप्तमी-तत्पुरुषः",
-        "नञ्-तत्पुरुषः",
-        "उपपद-तत्पुरुषः",
-        "कर्मधारयः",
-        "समाहार-द्विगुः",
-        "द्वन्द्वः",
-        "इतरेतर-द्वन्द्वः",
-        "समाहार-द्वन्द्वः",
-        "बहुव्रीहिः",
-        "द्वितीयार्थ-बहुव्रीहिः",
-        "तृतीयार्थ-बहुव्रीहिः",
-        "चतुर्थ्यर्थ-बहुव्रीहिः",
-        "पञ्चम्यर्थ-बहुव्रीहिः",
-        "षष्ठ्यर्थ-बहुव्रीहिः",
-        "सप्तम्यर्थ-बहुव्रीहिः",
-        "अस्त्यर्थ-मध्यमपदलोपी(नञ्)-बहुव्रीहिः",
-        "केवलसमासः",
-        "केवल_समासः",
-        "विभक्तम्",
-    
-        // Short tag names
-        "A",
-        "A1",
-        "A2",
-        "A3",
-        "A4",
-        "A5",
-        "A6",
-        "A7",
-        "B",
-        "Bb",
-        "Bs",
-        "Bs2",
-        "Bs3",
-        "Bs4",
-        "Bs5",
-        "Bs6",
-        "Bs7",
-        "Bsd",
-        "Bsg",
-        "Bsmn",
-        "Bsp",
-        "Bss",
-        "Bsu",
-        "Bv",
-        "BvS",
-        "BvU",
-        "Bvp",
-        "Bvs",
-        "D",
-        "Di",
-        "Ds",
-        "E",
-        "K",
-        "K1",
-        "K2",
-        "K3",
-        "K4",
-        "K5",
-        "K6",
-        "K7",
-        "Km",
-        "S",
-        "T",
-        "T1",
-        "T2",
-        "T3",
-        "T4",
-        "T5",
-        "T6",
-        "T7",
-        "Tb",
-        "Tds",
-        "Tdt",
-        "Tdu",
-        "Tg",
-        "Tk",
-        "Tm",
-        "Tn",
-        "Tp",
-        "U",
-        "U2",
-        "U3",
-        "U4",
-        "U5",
-        "U7",
-        "d",
-        "अङ्ग_वि",
-        "अत्यन्त_सं",
-        "अधिकरण",
-        "अनन्तर_का",
-        "अन्यतर",
-        "अन्यतर_द्यो",
-        "अपवर्ग_सं",
-        "अपा",
-        "अपा_वीप्सा",
-        "अभि_कर्ता",
-        "अभि_कर्म",
-        "अवधि_अन्त",
-        "अवधि_आदि",
-        "आभि",
-        "उत्प्रेक्षा_द्यो",
-        "उद्गार",
-        "उपमान",
-        "उपमान_द्यो",
-        "करण",
-        "करण_वीप्सा",
-        "कर्ता_स",
-        "कर्म_प्र",
-        "कर्म_प्र_अन्वितम्",
-        "कर्म_स",
-        "काल_अधि",
-        "क्रि_वि",
-        "गौण_कर्म",
-        "घटक_द्यो",
-        "तीव्रता",
-        "तुमुन्_कर्म",
-        "तुलना",
-        "देश_अधि",
-        "नित्य_सं",
-        "निर्धा",
-        "परिणाम_द्यो",
-        "पू_का",
-        "प्रतिषेध",
-        "प्रयो",
-        "प्रयो_द्यो",
-        "प्रयोजक_कर्ता",
-        "प्रयोज्य_कर्ता",
-        "भाव_अनन्तर",
-        "भाव_पू",
-        "भाव_समान",
-        "म_कर्ता",
-        "मुख्य_कर्म",
-        "ल्यप्_कर्म_अधि",
-        "वर्त_समान",
-        "वाक्य:आवश्य_द्यो",
-        "वाक्य:आवश्य_परि",
-        "वाक्य:कर्म",
-        "वाक्य:कर्म_द्यो",
-        "वाक्य:कारण_द्यो",
-        "वाक्य:कार्य_कारण",
-        "वाक्य:कार्य_द्यो",
-        "वाक्य:विरोध_द्यो",
-        "वाक्य:विरोधक",
-        "वाक्य:व्यभिचार",
-        "वाक्य:स_का",
-        "वि_विशे",
-        "विनार्थ",
-        "विनार्थ_द्यो",
-        "विशे",
-        "विषय_अधि",
-        "षष्ठी_सं",
-        "सं",
-        "सञ्ज्ञा_द्यो",
-        "सन्दर्भ",
-        "समु",
-        "समु_द्यो",
-        "सम्प्र",
-        "सम्बो_द्यो",
-        "सम्बोध्य",
-        "सहार्थ",
-        "सहार्थ_द्यो",
-        "हेतु",
-].map((s) => s.trim())
-);
+import { KAARAKA_TAGS } from "./data/kaarakaTags";
+
+// Valid relation names for kaaraka_sambandha and possible_relations: the short names the dropdown stores.
+// Add new relations in utlils/short_names_tags.csv, not here.
+export const VALID_STRINGS = new Set(KAARAKA_TAGS.map((tag) => tag.short));
 
 const VALID_BGCOLORS = new Set([
     "N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "NA", "KP", "CP",
@@ -495,7 +201,8 @@ export function runSanityCheck(rows: AnalysisRow[]): SanityResult {
         const slokano = String(row.slokano ?? "").trim();
         const sentno = String(row.sentno ?? "").trim();
         const morph = String(row.morph_in_context ?? "").trim();
-        const kaaraka = String(row.kaaraka_sambandha ?? "").trim();
+        // "-," is a blank relation left behind after its name was removed.
+        const kaaraka = String(row.kaaraka_sambandha ?? "").trim().replace(/^-,$/, "-");
         const possible = String(row.possible_relations ?? "").trim();
         const bgcolor = String(row.bgcolor ?? "").trim();
         const word = String(row.word ?? "").trim();
@@ -623,64 +330,64 @@ export function runSanityCheck(rows: AnalysisRow[]): SanityResult {
         }
 
         // Morph-kaaraka rules (from Python)
-        if (/हेतुः|हेतु/.test(kaaraka) && !/[35]|तसिल्/.test(morph)) {
-            pushErr(errors, slokano, sentno, anvaya, "हेतुः requires 3 or 5 or तसिल् in morph_in_context");
+        if (/हेतु/.test(kaaraka) && !/[35]|तसिल्/.test(morph)) {
+            pushErr(errors, slokano, sentno, anvaya, "हेतु requires 3 or 5 or तसिल् in morph_in_context");
         }
         // करणम् as standalone relation (not विषयाधिकरणम् etc. which end with करणम्)
         const hasKaranam = kaarakaList.some((entry) => {
             const rel = entry.split(",")[0]?.trim() ?? "";
-            return rel === "करणम्" || rel === "करण";
+            return rel === "करण";
         });
         if (hasKaranam && !morph.includes("3")) {
-            pushErr(errors, slokano, sentno, anvaya, "करणम् requires 3 in morph_in_context");
+            pushErr(errors, slokano, sentno, anvaya, "करण requires 3 in morph_in_context");
         }
-        if (/विषयाधिकरणम्|देशाधिकरणम्|कालाधिकरणम्|अधिकरणम्|विषय_अधि|देश_अधि|काल_अधि|अधिकरण/.test(kaaraka) && !/[7]|अव्य/.test(morph)) {
-            pushErr(errors, slokano, sentno, anvaya, "अधिकरणम् variants require 7 or अव्य in morph_in_context");
+        if (/विषय_अधि|देश_अधि|काल_अधि|अधिकरण/.test(kaaraka) && !/[7]|अव्य/.test(morph)) {
+            pushErr(errors, slokano, sentno, anvaya, "अधिकरण variants require 7 or अव्य in morph_in_context");
         }
-        if (/सम्प्रदानम्|सम्प्र/.test(kaaraka) && !morph.includes("4")) {
-            pushErr(errors, slokano, sentno, anvaya, "सम्प्रदानम् requires 4 in morph_in_context");
+        if (/सम्प्र/.test(kaaraka) && !morph.includes("4")) {
+            pushErr(errors, slokano, sentno, anvaya, "सम्प्र requires 4 in morph_in_context");
         }
-        if (/अपादानम्|अपा/.test(kaaraka) && !morph.includes("5")) {
-            pushErr(errors, slokano, sentno, anvaya, "अपादानम् requires 5 in morph_in_context");
+        if (/अपा/.test(kaaraka) && !morph.includes("5")) {
+            pushErr(errors, slokano, sentno, anvaya, "अपा requires 5 in morph_in_context");
         }
-        if (/पूर्वकालः|पू_का/.test(kaaraka) && !/क्त्वा|ल्यप्/.test(morph)) {
-            pushErr(errors, slokano, sentno, anvaya, "पूर्वकालः requires क्त्वा or ल्यप् in morph_in_context");
+        if (/पू_का/.test(kaaraka) && !/क्त्वा|ल्यप्/.test(morph)) {
+            pushErr(errors, slokano, sentno, anvaya, "पू_का requires क्त्वा or ल्यप् in morph_in_context");
         }
-        if (/षष्ठीसम्बन्धः|षष्ठी_सं/.test(kaaraka) && !morph.includes("6")) {
-            pushErr(errors, slokano, sentno, anvaya, "षष्ठीसम्बन्धः requires 6 in morph_in_context");
+        if (/षष्ठी_सं/.test(kaaraka) && !morph.includes("6")) {
+            pushErr(errors, slokano, sentno, anvaya, "षष्ठी_सं requires 6 in morph_in_context");
         }
-        if (/भावलक्षणसप्तमी|भाव_/.test(kaaraka) && !morph.includes("7")) {
-            pushErr(errors, slokano, sentno, anvaya, "भावलक्षणसप्तमी requires 7 in morph_in_context");
+        if (/भाव_/.test(kaaraka) && !morph.includes("7")) {
+            pushErr(errors, slokano, sentno, anvaya, "भाव_ requires 7 in morph_in_context");
         }
-        if (/वर्तमानसमानकालः|वर्त_समान/.test(kaaraka) && !/शतृ|शानच्/.test(morph)) {
-            pushErr(errors, slokano, sentno, anvaya, "वर्तमानसमानकालः requires शतृ or शानच् in morph_in_context");
+        if (/वर्त_समान/.test(kaaraka) && !/शतृ|शानच्/.test(morph)) {
+            pushErr(errors, slokano, sentno, anvaya, "वर्त_समान requires शतृ or शानच् in morph_in_context");
         }
 
         // प्रयोजककर्ता
-        if (/प्रयोजककर्ता|प्रयोजक_कर्ता/.test(kaaraka)) {
-            const m = kaaraka.match(/(?:प्रयोजककर्ता|प्रयोजक_कर्ता),(\d+\.\d+(?:\.\d+)?)/);
+        if (/प्रयोजक_कर्ता/.test(kaaraka)) {
+            const m = kaaraka.match(/प्रयोजक_कर्ता,(\d+\.\d+(?:\.\d+)?)/);
             if (m) {
                 const target = findRow(data, m[1], sentno, slokano);
                 if (morph.includes("1") && target && !target.morph_in_context?.includes("णिच्")) {
-                    pushErr(errors, slokano, sentno, anvaya, `प्रयोजककर्ता present but target does not have णिच्`);
+                    pushErr(errors, slokano, sentno, anvaya, `प्रयोजक_कर्ता present but target does not have णिच्`);
                 }
             }
             if (!/[13]/.test(morph)) {
-                pushErr(errors, slokano, sentno, anvaya, "प्रयोजककर्ता requires 1 or 3 in morph_in_context");
+                pushErr(errors, slokano, sentno, anvaya, "प्रयोजक_कर्ता requires 1 or 3 in morph_in_context");
             }
         }
 
         // प्रयोज्यकर्ता
-        if (/प्रयोज्यकर्ता|प्रयोज्य_कर्ता/.test(kaaraka)) {
-            const m = kaaraka.match(/(?:प्रयोज्यकर्ता|प्रयोज्य_कर्ता),(\d+\.\d+(?:\.\d+)?)/);
+        if (/प्रयोज्य_कर्ता/.test(kaaraka)) {
+            const m = kaaraka.match(/प्रयोज्य_कर्ता,(\d+\.\d+(?:\.\d+)?)/);
             if (m) {
                 const target = findRow(data, m[1], sentno, slokano);
                 if (morph.includes("3") && target && !target.morph_in_context?.includes("णिच्")) {
-                    pushErr(errors, slokano, sentno, anvaya, `प्रयोज्यकर्ता present but target does not have णिच्`);
+                    pushErr(errors, slokano, sentno, anvaya, `प्रयोज्य_कर्ता present but target does not have णिच्`);
                 }
             }
             if (!/[23]/.test(morph)) {
-                pushErr(errors, slokano, sentno, anvaya, "प्रयोज्यकर्ता requires 2 or 3 in morph_in_context");
+                pushErr(errors, slokano, sentno, anvaya, "प्रयोज्य_कर्ता requires 2 or 3 in morph_in_context");
             }
         }
 
