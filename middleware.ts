@@ -5,7 +5,17 @@ import { requestHasValidE2EBypass } from "@/lib/auth/e2eBypass";
 // List of paths that should be accessible without authentication
 const publicPaths = ["/sign-in", "/sign-up", "/api/", "/_next", "/favicon.ico"];
 
+// Content freeze while relation names are bulk-renamed and re-checked: reading works, every content write is
+// refused for everyone. To reopen editing, set this to false and deploy.
+const EDIT_LOCK = true;
+const LOCKED_APIS = /^\/api\/(analysis|ahShloka|shlokas|books|uploadJson|deleteShlokaAnalysis|admin)(\/|$)/;
+
 export default clerkMiddleware((auth, request) => {
+	if (EDIT_LOCK && !["GET", "HEAD", "OPTIONS"].includes(request.method) && LOCKED_APIS.test(request.nextUrl.pathname)) {
+		const message = "Editing is locked while the database is being updated.";
+		return NextResponse.json({ message, error: message }, { status: 423 });
+	}
+
 	// Check maintenance mode
 	if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true") {
 		if (request.nextUrl.pathname !== "/maintenance") {
