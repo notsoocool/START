@@ -128,10 +128,6 @@ export const KAARAKA_TAGS: KaarakaTag[] = [
     "short": "कर्ता"
   },
   {
-    "long": "कर्तृसमानाधिकरणम्",
-    "short": "कर्ता_स"
-  },
-  {
     "long": "कार्यकारणसम्बन्धः",
     "short": "वाक्य:कार्य_कारण"
   },
